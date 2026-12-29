@@ -804,7 +804,7 @@ Your diagram must include:
 - Service clients and servers  
 - Action clients and servers  
 - Direction of communication
-![[rosgraph.png]]
+![[rosgraph.jpeg]]
 
 Finally, explain how DDS supports communication between the different components.
 	- DDS discover nodes and thier communication endpoints in the same ROS domain. It matches same topic publishers and subscribers and transports their messages
