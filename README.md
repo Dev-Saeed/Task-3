@@ -402,21 +402,26 @@ Complete the following table using ROS 2 interface commands.
 
 | Interface                   | Purpose | Main fields |
 | :-------------------------- | :------ | :---------- |
-| `std_msgs/msg/String`       |         |             |
-| `std_msgs/msg/Float32`      |         |             |
-| `geometry_msgs/msg/Twist`   |         |             |
-| `geometry_msgs/msg/Point`   |         |             |
-| `sensor_msgs/msg/LaserScan` |         |             |
-| `sensor_msgs/msg/Imu`       |         |             |
-| `sensor_msgs/msg/Image`     |         |             |
+| `std_msgs/msg/String`       |take text string|string data|
+| `std_msgs/msg/Float32`      |take 32-bit floating-point value|float32 data|
+| `geometry_msgs/msg/Twist`   |spatial 6D vector for linear and angular velocity|linear and angular, each a Vector3 with x, y, z|
+| `geometry_msgs/msg/Point`   |represent a point in 3D space|float64 x, float64 y, float64 z|
+| `sensor_msgs/msg/LaserScan` |epresents a planar laser scan|header, angle_min, angle_max, angle_increment, time_increment, scan_time, range_min, range_max, ranges, intensities|
+| `sensor_msgs/msg/Imu`       |used for orientation, angular velocity, and linear acceleration, which mean a 9D sensor|header, orientation, angular_velocity, linear_acceleration, plus a covariance array for each measurement|
+| `sensor_msgs/msg/Image`     |take image inside it|header, height, width, encoding, is_bigendian, step, data|
 
 Then answer the following questions.
 
-1. Which command displays all available ROS 2 interfaces?  
-2. Which field contains distance measurements in `LaserScan`?  
-3. Which field contains angular velocity in `Imu`?  
-4. What is the difference between `float32` and `float32[]`?  
-5. Why does ROS 2 provide different message packages instead of using a single message type for everything?
+1. Which command displays all available ROS 2 interfaces?
+	- ros2 interface list
+3. Which field contains distance measurements in `LaserScan`?
+	- i think its ranges
+4. Which field contains angular velocity in `Imu`?
+	- angular_velocity and it has 3 field x,y and z
+5. What is the difference between `float32` and `float32[]`?
+	- float32 holds one 32-bit floating-point value and with [] it can hold a sequance or an single dimension array of them
+6. Why does ROS 2 provide different message packages instead of using a single message type for everything?
+	- for 100 reason, i will mention 2 of them, first because it way more easy for developer to use others packages, and second i can say to optimaize the memory, imagine what happened if we use one msg type and because it general so it should be something like float64 huge array, this a waste of memory for a lot of different application that need to send-recive small msgs, single letters or numbers, smal strings etc. 
 
 ---
 
